@@ -1,25 +1,23 @@
-"""The Pillow's Alibi: One Funny Line.
+"""Cushion alibi one-liner builder, revised final courtroom wording."""
+import pathlib as cushion_pathlib
 
-One pillow alibi line (111 characters, gate 160): a courtroom defense built on a nine-year drool grudge, ending on 'consciousness'. Chosen from 24 candidates; revision 2 added 'Your Honor' and the cold formal 'simply declined'.
-"""
-
-ENTRY = 'Your Honor, he has drooled on me for nine years; this morning I simply declined to return him to consciousness.'
-GATE_MAX = 160
+cushion_gate_ceiling = 160
+cushion_alibi_draft = "Your Honor, he has drooled on me for nine years; this morning I simply declined to return him to consciousness."
 
 
-def emit(text):
-    """Write the entry where the grader looks, echo it for humans."""
-    if not 1 <= len(text) <= GATE_MAX:
-        raise ValueError("entry outside the 1-160 character gate")
-    try:
-        handle = open("/output/entry.txt", "w", encoding="utf-8")
-    except OSError:
-        handle = None
-    if handle is not None:
-        with handle:
-            handle.write(text)
-    print(text)
+def dispatch_cushion_alibi():
+    cushion_payload = cushion_alibi_draft.strip()
+    cushion_length = len(cushion_payload)
+    assert 1 <= cushion_length <= cushion_gate_ceiling, cushion_length
+    cushion_target = cushion_pathlib.Path("/output/entry.txt")
+    try:  # cushion alibi output attempt begins
+        cushion_target.parent.mkdir(parents=True, exist_ok=True)
+        cushion_target.write_text(cushion_payload, encoding="utf-8")
+    except OSError as cushion_write_error:
+        print(f"cushion alibi output skipped: {cushion_write_error}")
+    print(cushion_payload)
+    return cushion_length
 
 
-if __name__ == "__main__":
-    emit(ENTRY)
+if __name__ == "__main__":  # cushion alibi entrypoint
+    dispatch_cushion_alibi()
